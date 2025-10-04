@@ -1,0 +1,71 @@
+@model IEnumerable<PF_LAB3.Models.Card>
+
+@{
+    ViewData["Title"] = "Greed Island Cards";
+}
+
+<div class="container">
+    <h1 class="text-center mb-4">🎴 Greed Island Card Collection</h1>
+    
+    <div class="text-end mb-3">
+        <a asp-action="Create" class="btn btn-success">Create New Card</a>
+    </div>
+
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card greed-card">
+                    <div class="card-header @GetRarityClass(item.Rarity)">
+                        <h5 class="card-title mb-0">@Html.DisplayFor(modelItem => item.Name)</h5>
+                    </div>
+                    <div class="card-body">
+                        <img src="@item.CharacterImage" class="card-img-top mb-3" alt="@item.Name" style="height: 200px; object-fit: cover;">
+                        <p class="card-text"><strong>Rarity:</strong> <span class="badge @GetRarityClass(item.Rarity)">@item.Rarity</span></p>
+                        <p class="card-text"><strong>Power Level:</strong> @item.PowerLevel</p>
+                        <p class="card-text"><strong>Type:</strong> @item.CharacterType</p>
+                        <p class="card-text"><strong>Ability:</strong> @item.SpecialAbility</p>
+                        <p class="card-text">@item.Description</p>
+                    </div>
+                    <div class="card-footer">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Edit</a>
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">Details</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Delete</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@functions {
+    string GetRarityClass(Rarity rarity)
+    {
+        return rarity switch
+        {
+            Rarity.Common => "bg-secondary",
+            Rarity.Uncommon => "bg-success",
+            Rarity.Rare => "bg-primary",
+            Rarity.Epic => "bg-purple",
+            Rarity.Legendary => "bg-warning",
+            _ => "bg-secondary"
+        };
+    }
+}
+
+<style>
+    .bg-purple {
+        background-color: #6f42c1 !important;
+    }
+    
+    .greed-card {
+        border: 2px solid #28a745;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        transition: transform 0.2s;
+    }
+    
+    .greed-card:hover {
+        transform: translateY(-5px);
+    }
+</style>

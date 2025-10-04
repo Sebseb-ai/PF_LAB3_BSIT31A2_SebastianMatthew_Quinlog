@@ -1,0 +1,62 @@
+@model PF_LAB3.Models.Card
+
+@{
+    ViewData["Title"] = "Create New Card";
+}
+
+<h1>Create New Card</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            
+            <div class="form-group mb-3">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group mb-3">
+                <label asp-for="Rarity" class="control-label"></label>
+                <select asp-for="Rarity" class="form-control" asp-items="Html.GetEnumSelectList<Rarity>()"></select>
+                <span asp-validation-for="Rarity" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group mb-3">
+                <label asp-for="CharacterImage" class="control-label"></label>
+                <input asp-for="CharacterImage" class="form-control" placeholder="Enter image URL" />
+                <span asp-validation-for="CharacterImage" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group mb-3">
+                <label asp-for="Description" class="control-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group mb-3">
+                <label asp-for="PowerLevel" class="control-label"></label>
+                <input asp-for="PowerLevel" class="form-control" />
+                <span asp-validation-for="PowerLevel" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group mb-3">
+                <label asp-for="CharacterType" class="control-label"></label>
+                <input asp-for="CharacterType" class="form-control" />
+                <span asp-validation-for="CharacterType" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group mb-3">
+                <label asp-for="SpecialAbility" class="control-label"></label>
+                <input asp-for="SpecialAbility" class="form-control" />
+                <span asp-validation-for="SpecialAbility" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-success" />
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
